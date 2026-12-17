@@ -188,6 +188,7 @@ def equipe_attaque_monstre(membres_en_vie, monstre):
 	evenements = []
 	for membre in membres_en_vie:
 		if est_entite_en_vie(monstre):
+			cible = choisir_cible(monstre)
 			evenements.append({"message": infliger_degats(membre, monstre),
 			                  "team": copy_team(membres_en_vie), "monster": copy_entity(monstre)})
 	return evenements
@@ -301,7 +302,8 @@ def lancer_combat_a_mort(db, joueur, equipe):
 		monstre = selectionner_monstre_aleatoire(monstres)
 		victoire = lancer_vague(joueur, equipe, monstre)
 		if victoire:
-
+#			ajouter l'objet looté
+			looter_objet(db, joueur)
 			joueur.actual_wave += 1
 	return joueur.actual_wave
 
@@ -459,24 +461,49 @@ main()
 #systeme d'inventaire :
 
 #initialiser un inventaire vide
+inventaire = []
 
 #ajouter l'objet looté dans l'inventaire
+def looter_objet(db, joueur):
 #	objet = un objet au hasard dans la db
+	objet = random.choice(list(db["items"].find()))
 #	ajouter l'objet a l'invenatire
+	joueur.inventaire.append(objet)
 
 
 #systeme d'équipement :
 
 #choisir un objet dans l'inventaire du joueur
+def choisir_objet(joueur):
 #	options = objets dans l'inventaire
+	options = [f"{i + 1}. {objet['name']} - ATK: {objet['attack']} - DEF: {objet['defense']} - HP: {objet['hp']}" for i, objet in enumerate(joueur.inventaire)]
 #	objet = objet choisi du joueur
+	choix = get_valid_choice("Choisissez un objet à équiper:", options, error_message_choice)
+#	retourner l'objet choisi
+	return joueur.inventaire[choix - 1]
 
 #ajouter les stats de l'objet au perso choisi
+def equiper_objet(joueur, equipe, objet):
+	if not joueur.equipe:
+		return
 #	perso = perso choisi du joueur
+	choix = get_perso_choice(equipe)
+#	recuperer le perso choisi dans l'equipe
+	perso = equipe[choix - 1]
 #	perso["attack"] += objet["attack"]
+	perso["attack"] += objet["attack"]
 #	perso["defense"] += objet["defense"]
+	perso["defense"] += objet["defense"]
 #	perso["hp"] += objet["hp"]
+	perso["hp"] += objet["hp"]
 #	retirer l'objet de l'inventaire
+	joueur.inventaire.remove(objet)
 
 #choisir une cible a attaquer
-#	
+def choisir_cible(monstres):
+#	recuperer montres en vie
+	monstres_en_vie = recuperer_membres_en_vie(monstres)
+#	recuperer un choix de perso
+	choix = get_perso_choice(monstres_en_vie)
+#	renvoyer le monstre a la position 1
+	return monstres_en_vie[choix - 1]
