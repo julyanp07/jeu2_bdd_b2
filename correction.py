@@ -15,8 +15,6 @@ TEAM_SIZE = 3
 
 TOP_SCORES_COUNT = 3
 
-#chance drop potion = 0.2
-
 # _print = builtins.print
 
 
@@ -506,19 +504,27 @@ def choisir_cible(monstres):
 
 #faire potion :
 
-#drop une potion apres une manche au hasard
-#ajouter la potion a l'inventaire
-
 #definir est potion dropee
+def est_potion_dropee():
 #    renvoyer un nombre au hasard entre 0 et 1 < chance drop potion
+	return random.random() < 0.2
 
 #looter potion
+def looter_potion(joueur, db):
 #	si est potion dropee
+	if est_potion_dropee():
 #		potion = une potion au hasard de la db
+		potion = random.choice(list(db["potions"].find()))
 #		ajouter la potion a l'inventaire
+		joueur.inventaire.append(potion)
 
 
 #definir ajouter objet
 #	joueur.inventaire.append(objet)
 
+
+
+
+
 #faire le systeme de sauvegarde de la partie :
+#definir sauvegarder partie
