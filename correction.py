@@ -526,5 +526,6 @@ def looter_potion(joueur, db):
 
 
 
+
 #faire le systeme de sauvegarde de la partie :
 #definir sauvegarder partie
