@@ -15,6 +15,8 @@ TEAM_SIZE = 3
 
 TOP_SCORES_COUNT = 3
 
+#chance drop potion = 0.2
+
 # _print = builtins.print
 
 
@@ -43,6 +45,7 @@ class Joueur:
 		self.name = name
 		self.waves = 0
 		self.actual_wave = 0
+		self.inventaire = []
 
 	def to_db_score(self):
 		return {"player_name": self.name, "waves": self.waves}
@@ -302,8 +305,9 @@ def lancer_combat_a_mort(db, joueur, equipe):
 		monstre = selectionner_monstre_aleatoire(monstres)
 		victoire = lancer_vague(joueur, equipe, monstre)
 		if victoire:
-#			ajouter l'objet looté
-			looter_objet(db, joueur)
+#			looté l'objet
+#			si potion dropee
+#			    looter potion
 			joueur.actual_wave += 1
 	return joueur.actual_wave
 
@@ -507,3 +511,20 @@ def choisir_cible(monstres):
 	choix = get_perso_choice(monstres_en_vie)
 #	renvoyer le monstre a la position 1
 	return monstres_en_vie[choix - 1]
+
+
+
+#faire potion :
+
+#drop une potion apres une manche au hasard
+#ajouter la potion a l'inventaire
+
+#definir est portion dropee
+#    renvoyer un nombre au hasard entre 0 et 1 < chance drop potion
+
+#looter potion
+#	potion = une potion au hasard de la db
+#	ajouter la potion a l'inventaire
+
+
+#faire le systeme de sauvegarde de la partie :
