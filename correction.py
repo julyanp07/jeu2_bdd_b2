@@ -464,16 +464,6 @@ main()
 
 #systeme d'inventaire :
 
-#initialiser un inventaire vide
-inventaire = []
-
-#ajouter l'objet looté dans l'inventaire
-def looter_objet(db, joueur):
-#	objet = un objet au hasard dans la db
-	objet = random.choice(list(db["items"].find()))
-#	ajouter l'objet a l'invenatire
-	joueur.inventaire.append(objet)
-
 
 #systeme d'équipement :
 
@@ -519,12 +509,16 @@ def choisir_cible(monstres):
 #drop une potion apres une manche au hasard
 #ajouter la potion a l'inventaire
 
-#definir est portion dropee
+#definir est potion dropee
 #    renvoyer un nombre au hasard entre 0 et 1 < chance drop potion
 
 #looter potion
-#	potion = une potion au hasard de la db
-#	ajouter la potion a l'inventaire
+#	si est potion dropee
+#		potion = une potion au hasard de la db
+#		ajouter la potion a l'inventaire
 
+
+#definir ajouter objet
+#	joueur.inventaire.append(objet)
 
 #faire le systeme de sauvegarde de la partie :
